@@ -1,15 +1,17 @@
 import os
 
 REVIEW = (
-    "\u2605\u2605\u2605\u2605\u2606 He feeds Doughbi-Wan, his sourdough starter, "
-    "before me and whispers encouragement to the jar. "
-    "I get fed second, patted first. Hierarchy unclear. Staying."
+    "★★★★☆ He logs my poops in a spreadsheet and phones the vet "
+    "about Tuesday's 'texture' — then naps with one hand on my ribs, "
+    "checking I'm still breathing. Guarding him anyway."
 )
 
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    assert 1 <= len(REVIEW) <= 199
+    out_dir = os.environ.get("OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(REVIEW)
 
 
